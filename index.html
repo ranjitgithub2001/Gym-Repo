@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Gym Guide</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo">🏋️ Gym Guide</div>
+
+      <button id="themeBtn" class="theme-btn">🌙</button>
+    </header>
+
+    <!-- HERO -->
+    <main>
+      <section class="hero">
+        <h1>Train Better.<br />Learn Proper Form.</h1>
+
+        <p>Your simple exercise guide for better workouts.</p>
+
+        <!-- SEARCH -->
+        <div class="search-box">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 Search exercises..."
+            autocomplete="off" />
+
+          <div id="searchResults" class="search-results"></div>
+        </div>
+      </section>
+
+      <!-- TODAY'S WORKOUT -->
+
+      <section class="today-section">
+        <h2>Today's Workout</h2>
+
+        <div class="today-card">
+          <div>
+            <span class="day" id="todayDay"> Monday </span>
+
+            <h3 id="todayWorkout">Upper Body</h3>
+
+            <p id="todayDescription">Your scheduled workout for today</p>
+          </div>
+
+          <button id="startWorkoutBtn" class="primary-btn">
+            Start Workout →
+          </button>
+        </div>
+      </section>
+      <!-- WEEKLY WORKOUT -->
+
+      <section class="planner-section">
+        <div class="planner-header">
+          <h2>My Workout</h2>
+          <p>Plan what you want to train.</p>
+        </div>
+
+        <!-- TODAY -->
+
+        <div class="planned-workout" id="todayWorkoutCard">
+          <div class="workout-card-header">
+            <div>
+              <span class="workout-label"> TODAY </span>
+
+              <h3 id="todayWorkoutName">No workout planned</h3>
+
+              <p id="todayWorkoutCount">Plan your workout for today</p>
+            </div>
+
+            <span class="workout-icon"> 🏋️ </span>
+          </div>
+
+          <div class="workout-card-buttons">
+            <button id="planTodayBtn" class="primary-btn">
+              + Plan Today's Workout
+            </button>
+
+            <button
+              id="startTodayBtn"
+              class="secondary-btn"
+              style="display: none">
+              Start Workout →
+            </button>
+          </div>
+        </div>
+
+        <!-- TOMORROW -->
+
+        <div class="planned-workout" id="tomorrowWorkoutCard">
+          <div class="workout-card-header">
+            <div>
+              <span class="workout-label"> TOMORROW </span>
+
+              <h3 id="tomorrowWorkoutName">No workout planned</h3>
+
+              <p id="tomorrowWorkoutCount">Plan your next workout</p>
+            </div>
+
+            <span class="workout-icon"> 📅 </span>
+          </div>
+
+          <div class="workout-card-buttons">
+            <button id="planTomorrowBtn" class="primary-btn">
+              + Plan Tomorrow's Workout
+            </button>
+
+            <button
+              id="startTomorrowBtn"
+              class="secondary-btn"
+              style="display: none">
+              View Workout →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATEGORIES -->
+      <section class="categories-section">
+        <h2>Categories</h2>
+
+        <div class="category-grid">
+          <button class="category-card" data-category="Chest">
+            <span>🏋️</span>
+            <strong>Chest</strong>
+          </button>
+
+          <button class="category-card" data-category="Back">
+            <span>🏋️</span>
+            <strong>Back</strong>
+          </button>
+
+          <button class="category-card" data-category="Shoulders">
+            <span>💪</span>
+            <strong>Shoulders</strong>
+          </button>
+
+          <button class="category-card" data-category="Biceps">
+            <span>💪</span>
+            <strong>Biceps</strong>
+          </button>
+
+          <button class="category-card" data-category="Triceps">
+            <span>💪</span>
+            <strong>Triceps</strong>
+          </button>
+
+          <button class="category-card" data-category="Legs">
+            <span>🦵</span>
+            <strong>Legs</strong>
+          </button>
+
+          <button class="category-card" data-category="Core">
+            <span>🔥</span>
+            <strong>Core</strong>
+          </button>
+
+          <button class="category-card" data-category="Cardio">
+            <span>❤️</span>
+            <strong>Cardio</strong>
+          </button>
+
+          <button class="category-card" data-category="Warmup">
+            <span>🔄</span>
+            <strong>Warm-up</strong>
+          </button>
+        </div>
+      </section>
+
+      <!-- SEARCH RESULTS / EXERCISES -->
+      <section class="exercise-section">
+        <div class="section-heading">
+          <h2 id="exerciseTitle">Exercises</h2>
+
+          <button id="backBtn" class="back-btn">← Back</button>
+        </div>
+
+        <div id="exerciseContainer" class="exercise-grid">
+          <!-- JavaScript will add exercises here -->
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+      <button>
+        🏠
+        <span>Home</span>
+      </button>
+
+      <button>
+        🏋️
+        <span>Workout</span>
+      </button>
+
+      <button>
+        ⭐
+        <span>Saved</span>
+      </button>
+    </nav>
+    <!-- EXERCISE VIDEO MODAL -->
+
+    <!-- EXERCISE DETAIL MODAL -->
+
+    <div id="exerciseModal" class="modal">
+      <div class="modal-content">
+        <button id="closeModal" class="close-modal">✕</button>
+
+        <h2 id="modalExerciseName">Exercise</h2>
+
+        <p id="modalExerciseInfo"></p>
+
+        <!-- VIDEO -->
+
+        <div class="video-container">
+          <iframe
+            id="exerciseVideo"
+            src=""
+            title="Exercise Video"
+            allow="
+              accelerometer;
+              autoplay;
+              clipboard-write;
+              encrypted-media;
+              gyroscope;
+              picture-in-picture;
+            "
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <!-- EXERCISE INFORMATION -->
+
+        <div class="exercise-info">
+          <div class="info-box">
+            <span>🎯</span>
+            <div>
+              <small>Target Muscles</small>
+              <strong id="modalTarget"></strong>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span>🏋️</span>
+            <div>
+              <small>Equipment</small>
+              <strong id="modalEquipment"></strong>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span>⭐</span>
+            <div>
+              <small>Difficulty</small>
+              <strong id="modalDifficulty"></strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- SETS / REPS / REST -->
+
+        <div class="training-info">
+          <div>
+            <small>SETS</small>
+            <strong id="modalSets"></strong>
+          </div>
+
+          <div>
+            <small>REPS</small>
+            <strong id="modalReps"></strong>
+          </div>
+
+          <div>
+            <small>REST</small>
+            <strong id="modalRest"></strong>
+          </div>
+        </div>
+
+        <!-- FORM TIPS -->
+
+        <div class="detail-section">
+          <h3>📖 How to Perform</h3>
+
+          <ol id="modalFormTips"></ol>
+        </div>
+
+        <!-- COMMON MISTAKES -->
+
+        <div class="detail-section mistakes">
+          <h3>❌ Common Mistakes</h3>
+
+          <ul id="modalMistakes"></ul>
+        </div>
+
+        <!-- ACTIONS -->
+
+        <div class="modal-actions">
+          <button id="favoriteBtn" class="secondary-btn">
+            ☆ Add to Favorites
+          </button>
+
+          <button id="addWorkoutBtn" class="primary-btn">
+            + Add to Workout
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- =========================
+     WORKOUT PLANNER MODAL
+========================= -->
+
+    <div id="plannerModal" class="modal">
+      <div class="modal-content planner-modal">
+        <button id="closePlannerModal" class="close-modal">✕</button>
+
+        <h2>Plan Workout</h2>
+
+        <p id="plannerDate">Today</p>
+
+        <!-- WORKOUT NAME -->
+
+        <div class="form-group">
+          <label for="workoutName"> Workout Name </label>
+
+          <input
+            type="text"
+            id="workoutName"
+            placeholder="e.g. Chest + Triceps" />
+        </div>
+
+        <!-- SEARCH EXERCISES -->
+
+        <div class="form-group">
+          <label for="plannerSearch"> Add Exercises </label>
+
+          <input
+            type="text"
+            id="plannerSearch"
+            placeholder="🔍 Search exercise..."
+            autocomplete="off" />
+
+          <div id="plannerSearchResults" class="planner-search-results"></div>
+        </div>
+
+        <!-- SELECTED EXERCISES -->
+
+        <div class="selected-section">
+          <h3>Selected Exercises</h3>
+
+          <div id="selectedExercises" class="selected-exercises">
+            <p class="empty-message">No exercises selected yet.</p>
+          </div>
+        </div>
+
+        <!-- SAVE -->
+
+        <button id="saveWorkoutBtn" class="primary-btn save-workout-btn">
+          Save Workout
+        </button>
+      </div>
+    </div>
+    <!-- =========================
+     WORKOUT SESSION
+========================= -->
+
+    <section id="workoutSession" class="workout-session">
+      <!-- HEADER -->
+
+      <div class="session-header">
+        <button id="exitWorkoutBtn" class="back-btn">← Exit Workout</button>
+
+        <div class="session-progress">
+          <span id="sessionExerciseNumber"> Exercise 1 of 4 </span>
+        </div>
+      </div>
+
+      <!-- WORKOUT TITLE -->
+
+      <div class="session-title">
+        <span id="sessionWorkoutName"> Chest + Triceps </span>
+
+        <h1 id="sessionExerciseName">Dumbbell Chest Press</h1>
+
+        <p id="sessionExerciseTarget">Chest • Triceps • Front Delts</p>
+      </div>
+
+      <!-- EXERCISE VIDEO -->
+
+      <div class="session-video">
+        <iframe
+          id="sessionVideo"
+          src=""
+          title="Exercise Video"
+          allow="
+            accelerometer;
+            autoplay;
+            clipboard-write;
+            encrypted-media;
+            gyroscope;
+            picture-in-picture;
+          "
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <!-- SET TRACKER -->
+
+      <div class="set-tracker">
+        <div class="set-header">
+          <span>SET</span>
+          <span>WEIGHT</span>
+          <span>REPS</span>
+          <span></span>
+        </div>
+
+        <div id="setsContainer">
+          <!-- JavaScript will create sets -->
+        </div>
+
+        <button id="addSetBtn" class="add-set-btn">+ Add Set</button>
+      </div>
+
+      <!-- REST TIMER -->
+
+      <div id="restTimer" class="rest-timer" style="display: none">
+        <span>REST</span>
+
+        <strong id="timerDisplay"> 01:30 </strong>
+
+        <div class="timer-buttons">
+          <button id="pauseTimerBtn">Pause</button>
+
+          <button id="skipTimerBtn">Skip</button>
+        </div>
+      </div>
+
+      <!-- SESSION ACTIONS -->
+
+      <div class="session-actions">
+        <button id="completeExerciseBtn" class="primary-btn">
+          ✓ Complete Exercise
+        </button>
+
+        <button
+          id="nextExerciseBtn"
+          class="secondary-btn"
+          style="display: none">
+          Next Exercise →
+        </button>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
